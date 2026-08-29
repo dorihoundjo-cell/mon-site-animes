@@ -1,0 +1,98 @@
+/* Tes couleurs, définies une seule fois et réutilisées partout */
+:root {
+  --fond: #000000cc;
+  --carte: rgba(38, 0, 255, 0.397);
+  --texte: #e6e6e6d8;
+  --accent: #ff0000b9;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: 2.4rem;
+  color: var(--accent);
+}
+
+/* La grille : autant de colonnes que la largeur le permet */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.carte {
+  background: var(--carte);
+  border-radius: 67px;
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+
+.carte:hover {
+  transform: translateY(-6px) rotate(-2deg);
+}
+
+.carte img {
+  width: 100%;
+  display: block;
+}
+
+.carte h2 {
+  font-size: 1rem;
+  margin: 12px 12px 4px;
+}
+
+.carte p {
+  font-size: 0.85rem;
+  margin: 0 12px 12px;
+  opacity: 0.75;
+}
+@media(max-width: 600px) {
+  body {
+    padding: 14px;
+  }
+  h1 {
+    font-size: 1.7rem;
+  }
+.grille {
+  grid-template-columns: repeat(2,1fr);
+  gap:10px
+  }
+}
+Trois choses nouvelles ici. Les accents inversés ` (touche AltGr+7) permettent d'écrire du HTML sur plusieurs lignes et d'y insérer des valeurs avec ${...}. encodeURIComponent nettoie ce que l'utilisateur a tapé pour que les espaces et accents ne cassent pas l'adresse. ?? veut dire « et si c'est vide, mets ça à la place » : certains animes n'ont pas de note.
+
+Ajoute un peu de style pour la barre de recherche, dans style.css :
+
+style.css
+.recherche {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+#champ {
+  flex: 1;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--texte);
+  font-size: 1rem;
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
